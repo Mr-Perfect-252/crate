@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -138,6 +139,13 @@ private fun CrateApp(
     var songToRename by remember { mutableStateOf<SongEntity?>(null) }
     var songToAddToPlaylist by remember { mutableStateOf<SongEntity?>(null) }
     var showCreatePlaylistDialog by remember { mutableStateOf(false) }
+
+    BackHandler(enabled = showFullPlayer || selectedTab != 0) {
+        when {
+            showFullPlayer -> showFullPlayer = false
+            selectedTab != 0 -> selectedTab = 0
+        }
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
